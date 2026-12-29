@@ -45,4 +45,8 @@ flutter run --dart-define=API_URL=http://10.0.2.2:8000/api
 
 ## Déploiement Vercel
 
-Le dossier `backend/` contient `vercel.json` et `api/index.php`. Sur Vercel, la base SQLite de démonstration est copiée dans `/tmp` : les données modifiées ne sont pas conservées entre deux démarrages. Pour garder les données, configurer une base MySQL (variables `DB_CONNECTION=mysql`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+Le dossier `backend/` contient `vercel.json` et `api/index.php`. Le site est en ligne sur https://citech-location-api.vercel.app.
+
+La base de données permanente est un Postgres Neon (intégration Marketplace du projet Vercel `citech-location-api`). Le serveur local et Vercel utilisent la même base. Les variables de connexion se trouvent dans le fichier `.env` local et dans les variables d'environnement du projet Vercel (`DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`). Le fichier `.env` et les secrets ne sont pas dans GitHub.
+
+Pour créer les tables sur une base vide : `php artisan migrate:fresh --seed --force`.
