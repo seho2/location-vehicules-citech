@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/admin.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/admin.css') }}?v=3">
 </head>
 <body class="login-body">
 <div class="bg-decor" aria-hidden="true">
@@ -48,6 +48,6 @@
     <p class="login-foot"><i class="fa-solid fa-shield-halved"></i> Accès réservé aux administrateurs</p>
 </div>
 
-<script src="{{ asset('assets/admin.js') }}?v=2"></script>
+<script src="{{ asset('assets/admin.js') }}?v=3"></script>
 </body>
 </html>

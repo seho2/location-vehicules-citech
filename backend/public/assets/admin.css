@@ -139,7 +139,7 @@
 @media (max-width: 1023px) {
     .sidebar { transform: translateX(-105%); }
     body.sidebar-open .sidebar { transform: none; }
-    .main-wrap { margin-left: 0; }
+    .admin-body .main-wrap { margin-left: 0; }
 }
 
 .sidebar-overlay {
@@ -240,7 +240,7 @@ body.sidebar-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
 
 /* ---------- Cartes ---------- */
 .carte {
-    position: relative;
+    position: relative; overflow-x: auto;
     background: #fff; border: 1px solid var(--border); border-radius: 18px;
     padding: 22px; margin-bottom: 20px;
     box-shadow: 0 10px 30px rgba(30, 41, 59, .05);

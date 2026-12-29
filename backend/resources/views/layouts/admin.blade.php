@@ -33,7 +33,7 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="{{ asset('assets/admin.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/admin.css') }}?v=3">
 </head>
 <body class="admin-body">
 <div class="bg-decor" aria-hidden="true">
@@ -148,7 +148,7 @@
     </div>
 @endif
 
-<script src="{{ asset('assets/admin.js') }}?v=2"></script>
+<script src="{{ asset('assets/admin.js') }}?v=3"></script>
 @stack('scripts')
 </body>
 </html>
