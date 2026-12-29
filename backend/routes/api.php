@@ -6,8 +6,10 @@ use App\Http\Controllers\Api\VehiculeController;
 use Illuminate\Support\Facades\Route;
 
 // Routes libres
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+});
 Route::get('/categories', fn () => response()->json(\App\Models\Categorie::orderBy('libelle')->get()));
 Route::get('/vehicules', [VehiculeController::class, 'index']);
 Route::get('/vehicules/{id}', [VehiculeController::class, 'show']);

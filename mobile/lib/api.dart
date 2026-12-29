@@ -1,12 +1,14 @@
 import 'dart:convert';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
 const String apiBaseUrl = String.fromEnvironment(
   'API_URL',
-  defaultValue: 'http://10.0.2.2:8000/api',
+  defaultValue: 'https://citech-location-api.vercel.app/api',
 );
+
+const FlutterSecureStorage _stockageSecurise = FlutterSecureStorage();
 
 class ApiException implements Exception {
   final String message;
@@ -23,26 +25,23 @@ class Session {
   static Map<String, dynamic>? user;
 
   static Future<void> charger() async {
-    final prefs = await SharedPreferences.getInstance();
-    token = prefs.getString('token');
-    final userJson = prefs.getString('user');
+    token = await _stockageSecurise.read(key: 'token');
+    final userJson = await _stockageSecurise.read(key: 'user');
     user = userJson != null ? jsonDecode(userJson) as Map<String, dynamic> : null;
   }
 
   static Future<void> enregistrer(String nouveauToken, Map<String, dynamic> nouvelUtilisateur) async {
     token = nouveauToken;
     user = nouvelUtilisateur;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('token', nouveauToken);
-    await prefs.setString('user', jsonEncode(nouvelUtilisateur));
+    await _stockageSecurise.write(key: 'token', value: nouveauToken);
+    await _stockageSecurise.write(key: 'user', value: jsonEncode(nouvelUtilisateur));
   }
 
   static Future<void> deconnecter() async {
     token = null;
     user = null;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('token');
-    await prefs.remove('user');
+    await _stockageSecurise.delete(key: 'token');
+    await _stockageSecurise.delete(key: 'user');
   }
 
   static bool get connecte => token != null && token!.isNotEmpty;
