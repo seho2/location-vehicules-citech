@@ -17,4 +17,9 @@ if (! is_dir('/tmp/views')) {
     @mkdir('/tmp/views', 0777, true);
 }
 
+// Vercel exécute le script dans /api : on rétablit le chemin réel des URL
+// pour que Laravel garde le préfixe /api des routes.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+
 require __DIR__.'/../public/index.php';
