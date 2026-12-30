@@ -124,7 +124,6 @@
 
     <footer class="admin-footer">
         <span>© {{ date('Y') }} <strong>CITECH Location</strong> · Administration</span>
-        <span>Fait avec <i class="fa-solid fa-heart" style="color:#f25961;"></i> pour la gestion de la flotte</span>
     </footer>
 </div>
 
