@@ -1,12 +1,20 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
-const String apiBaseUrl = String.fromEnvironment(
+// Adresse de l'API :
+// - par defaut : API de production sur Vercel (HTTPS) ;
+// - en local : flutter run --dart-define=API_URL=http://10.0.2.2:8000/api
+const String _apiUrlParDefaut = 'https://citech-location-api.vercel.app/api';
+const Duration _delaiMax = Duration(seconds: 20);
+
+final String apiBaseUrl = String.fromEnvironment(
   'API_URL',
-  defaultValue: 'https://citech-location-api.vercel.app/api',
-);
+  defaultValue: _apiUrlParDefaut,
+).replaceAll(RegExp(r'/+$'), '');
 
 const FlutterSecureStorage _stockageSecurise = FlutterSecureStorage();
 
@@ -67,23 +75,29 @@ class Api {
     try {
       switch (methode) {
         case 'GET':
-          reponse = await http.get(uri, headers: entetes);
+          reponse = await http.get(uri, headers: entetes).timeout(_delaiMax);
           break;
         case 'POST':
-          reponse = await http.post(uri, headers: entetes, body: jsonEncode(corps ?? {}));
+          reponse = await http.post(uri, headers: entetes, body: jsonEncode(corps ?? {})).timeout(_delaiMax);
           break;
         case 'PUT':
-          reponse = await http.put(uri, headers: entetes, body: jsonEncode(corps ?? {}));
+          reponse = await http.put(uri, headers: entetes, body: jsonEncode(corps ?? {})).timeout(_delaiMax);
           break;
         case 'PATCH':
-          reponse = await http.patch(uri, headers: entetes, body: jsonEncode(corps ?? {}));
+          reponse = await http.patch(uri, headers: entetes, body: jsonEncode(corps ?? {})).timeout(_delaiMax);
           break;
         default:
           throw ApiException('Méthode non supportée');
       }
     } catch (e) {
       if (e is ApiException) rethrow;
-      throw ApiException("Impossible de joindre le serveur. Vérifiez l'adresse de l'API.");
+      // On garde le detail technique dans les journaux (flutter run / logcat)
+      // pour pouvoir diagnostiquer, et un message clair pour l'utilisateur.
+      debugPrint('Erreur reseau vers $uri : $e');
+      if (e is TimeoutException) {
+        throw ApiException("Le serveur ne repond pas ($apiBaseUrl). Réessayez dans un instant.");
+      }
+      throw ApiException("Impossible de joindre le serveur ($apiBaseUrl). Vérifiez que le backend est lancé et que l'adresse de l'API est correcte.");
     }
 
     dynamic donnees;
