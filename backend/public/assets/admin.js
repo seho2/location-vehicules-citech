@@ -107,6 +107,10 @@
     } else {
         reveals.forEach(function (el) { el.classList.add('is-visible'); });
     }
+    // Filet de securite : si l'observateur ne se declenche pas, tout s'affiche quand meme.
+    setTimeout(function () {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    }, 1800);
 
     /* ---------- Compteurs animes ([data-counter]) ---------- */
     function formater(valeur, decimales) {
@@ -117,6 +121,8 @@
         }
     }
     function animerCompteur(el) {
+        if (el.dataset.done === '1') { return; }
+        el.dataset.done = '1';
         var cible = parseFloat(el.dataset.counter) || 0;
         var decimales = parseInt(el.dataset.decimals || '0', 10);
         if (reduceMotion) {
@@ -148,6 +154,10 @@
     } else {
         compteurs.forEach(animerCompteur);
     }
+    // Filet de securite : les compteurs s'animent meme si l'observateur ne repond pas.
+    setTimeout(function () {
+        compteurs.forEach(animerCompteur);
+    }, 1800);
 
     /* ---------- Barres de progression ([data-progress] = pourcentage) ---------- */
     var barres = document.querySelectorAll('[data-progress]');
